@@ -88,6 +88,7 @@ jobs:
           OTLP_PROTOCOL: ${{ vars.OTLP_PROTOCOL }}
           AUTH_SERVICE_URL: ${{ vars.AUTH_SERVICE_URL }}
           RECORDING_SERVICE_URL: ${{ vars.RECORDING_SERVICE_URL }}
+          CLINICAL_SERVICE_URL: ${{ vars.CLINICAL_SERVICE_URL }}
           CORS_ALLOWED_ORIGINS: ${{ vars.CORS_ALLOWED_ORIGINS }}
         run: |
           # --replace-env-vars makes this list the complete set, so old OTEL_EXPORTER_OTLP_* vars are removed
@@ -102,6 +103,7 @@ jobs:
               "Jwt__MetadataAddress=$AUTH_SERVICE_URL/.well-known/openid-configuration" \
               "ReverseProxy__Clusters__auth-cluster__Destinations__auth__Address=$AUTH_SERVICE_URL" \
               "ReverseProxy__Clusters__recording-cluster__Destinations__recording__Address=$RECORDING_SERVICE_URL" \
+              "ReverseProxy__Clusters__clinical-cluster__Destinations__clinical__Address=$CLINICAL_SERVICE_URL" \
               "Cors__AllowedOrigins=$CORS_ALLOWED_ORIGINS" \
               "Otlp__Endpoint=$OTLP_ENDPOINT" \
               "Otlp__Protocol=$OTLP_PROTOCOL" \
