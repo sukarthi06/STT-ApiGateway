@@ -27,6 +27,20 @@ public static class AuthExtensions
                 };
                 options.Events = new JwtBearerEvents
                 {
+                    OnMessageReceived = context =>
+                    {
+                        // Browsers can't set an Authorization header on a WebSocket,
+                        // so accept the token from the query string, for the WebSocket path only.
+                        var accessToken = context.Request.Query["access_token"].ToString();
+
+                        if (!string.IsNullOrEmpty(accessToken) &&
+                            context.HttpContext.Request.Path.StartsWithSegments("/ws"))
+                        {
+                            context.Token = accessToken;
+                        }
+
+                        return Task.CompletedTask;
+                    },
                     OnAuthenticationFailed = context =>
                     {
                         var logger = context.HttpContext.RequestServices
