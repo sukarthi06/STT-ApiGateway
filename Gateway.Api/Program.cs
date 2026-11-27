@@ -19,11 +19,11 @@ builder.Services.AddGatewayCors(builder.Configuration);
 
 var app = builder.Build();
 
+app.UseSerilogRequestLogging();
+
 app.UseCors(CorsExtensions.PolicyName);
 app.UseAuthentication();
 app.UseAuthorization();
-
-app.UseSerilogRequestLogging();
 
 if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Local"))
 {
