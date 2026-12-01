@@ -90,6 +90,7 @@ jobs:
           RECORDING_SERVICE_URL: ${{ vars.RECORDING_SERVICE_URL }}
           CLINICAL_SERVICE_URL: ${{ vars.CLINICAL_SERVICE_URL }}
           VOICE_CAPTURE_SERVICE_URL: ${{ vars.VOICE_CAPTURE_SERVICE_URL }}
+          COMPOSITION_SERVICE_URL: ${{ vars.COMPOSITION_SERVICE_URL }}
           CORS_ALLOWED_ORIGINS: ${{ vars.CORS_ALLOWED_ORIGINS }}
         run: |
           # --replace-env-vars makes this list the complete set, so old OTEL_EXPORTER_OTLP_* vars are removed
@@ -106,6 +107,7 @@ jobs:
               "ReverseProxy__Clusters__recording-cluster__Destinations__recording__Address=$RECORDING_SERVICE_URL" \
               "ReverseProxy__Clusters__clinical-cluster__Destinations__clinical__Address=$CLINICAL_SERVICE_URL" \
               "ReverseProxy__Clusters__voicecapture-cluster__Destinations__voicecapture__Address=$VOICE_CAPTURE_SERVICE_URL" \
+              "ReverseProxy__Clusters__composition-cluster__Destinations__composition__Address=$COMPOSITION_SERVICE_URL" \
               "Cors__AllowedOrigins=$CORS_ALLOWED_ORIGINS" \
               "Otlp__Endpoint=$OTLP_ENDPOINT" \
               "Otlp__Protocol=$OTLP_PROTOCOL" \
