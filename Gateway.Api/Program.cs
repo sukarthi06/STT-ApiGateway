@@ -16,14 +16,17 @@ if (!builder.Environment.IsEnvironment("Local"))
 builder.Services.AddGatewayAuth(builder.Configuration); 
 builder.Services.AddGatewayProxy(builder.Configuration);
 builder.Services.AddGatewayCors(builder.Configuration);
+builder.Services.AddGatewayRateLimiting(builder.Configuration);
 
 var app = builder.Build();
 
 app.UseSerilogRequestLogging();
+app.UseNoStoreForApi();
 
 app.UseCors(CorsExtensions.PolicyName);
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
 
 if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Local"))
 {

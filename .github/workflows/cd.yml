@@ -102,6 +102,7 @@ jobs:
             --replace-env-vars \
               "ASPNETCORE_ENVIRONMENT=UAT" \
               "DOTNET_ENVIRONMENT=UAT" \
+              "ASPNETCORE_FORWARDEDHEADERS_ENABLED=true" \
               "Jwt__Issuer=$AUTH_SERVICE_URL" \
               "Jwt__MetadataAddress=$AUTH_SERVICE_URL/.well-known/openid-configuration" \
               "ReverseProxy__Clusters__auth-cluster__Destinations__auth__Address=$AUTH_SERVICE_URL" \
